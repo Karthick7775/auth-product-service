@@ -1,0 +1,20 @@
+{
+  "name": "stockroom-frontend",
+  "version": "1.0.0",
+  "description": "Express.js server for the Stockroom UI; proxies /api to the Spring Boot backend",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "helmet": "^9.0.0",
+    "http-proxy-middleware": "^4.2.2"
+  },
+  "type": "module"
+}

@@ -1,0 +1,6 @@
+# Activate with: SPRING_PROFILES_ACTIVE=postgres  (Eclipse: Run Configurations > Arguments > Program arguments: --spring.profiles.active=postgres)
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/productdb}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}

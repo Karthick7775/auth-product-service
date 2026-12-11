@@ -1,0 +1,49 @@
+spring:
+  application:
+    name: auth-product-service
+  datasource:
+    # Default: embedded H2 database stored in ./data (no install needed).
+    # For PostgreSQL run with the "postgres" profile (see application-postgres.yml).
+    url: ${DB_URL:jdbc:h2:file:./data/productdb;MODE=PostgreSQL;DB_CLOSE_ON_EXIT=FALSE}
+    username: ${DB_USERNAME:sa}
+    password: ${DB_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      # "update" keeps the demo zero-setup. Use Flyway/Liquibase migrations for production.
+      ddl-auto: update
+
+server:
+  port: ${PORT:8080}
+
+app:
+  jwt:
+    # HS256 needs a secret of at least 32 bytes. ALWAYS override JWT_SECRET outside local dev.
+    secret: ${JWT_SECRET:dev-only-secret-change-me-0123456789abcdef}
+    expiration-minutes: ${JWT_EXPIRATION_MINUTES:30}
+    issuer: auth-product-service
+  geo:
+    enabled: ${GEO_ENABLED:true}
+    # ISO 3166-1 alpha-2 codes: Syria, Afghanistan, Iran, North Korea, Cuba
+    blocked-countries: ${GEO_BLOCKED_COUNTRIES:SY,AF,IR,KP,CU}
+    # If the geolocation provider is unreachable: false = reject sign-up (503), true = allow it.
+    fail-open: ${GEO_FAIL_OPEN:false}
+    # Only enable behind a trusted reverse proxy that sets X-Forwarded-For.
+    trust-forward-headers: ${GEO_TRUST_FORWARD_HEADERS:false}
+    # Plain-text endpoints returning the 2-letter country code of {ip} (or of the caller when no ip).
+    lookup-url: ${GEO_LOOKUP_URL:https://ipapi.co/{ip}/country/}
+    self-lookup-url: ${GEO_SELF_LOOKUP_URL:https://ipapi.co/country/}
+    timeout-ms: ${GEO_TIMEOUT_MS:3000}
+  otp:
+    ttl-minutes: ${OTP_TTL_MINUTES:5}
+    max-attempts: ${OTP_MAX_ATTEMPTS:5}
+    # true  = sign-up must be confirmed with an OTP before the first login
+    # false = accounts are active immediately after sign-up
+    required-for-login: ${OTP_REQUIRED:true}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+  api-docs:
+    path: /v3/api-docs
